@@ -61,33 +61,39 @@ def count_sentences(text):
     return len(sentences)
 
 
+
 # Display the analysis results
 print("NEWS ARTICLE ANALYSIS")
 print("---------------------")
 
-search_word = input("Enter a word you want to search for: ")
+# Use a while loop to allow multiple word searches
+search_again = "yes"
 
-print(
-    f"'{search_word}' appears "
-    f"{count_specific_word(text, search_word)} times."
-)
+while search_again.lower() == "yes":
 
-print(
-    "Most common word:",
-    identify_most_common_word(text)
-)
+    search_word = input("Enter a word you want to search for: ")
 
-print(
-    "Average word length:",
-    round(calculate_average_word_length(text), 2)
-)
+    # Use if/else to check the user's input
+    if search_word.strip():
+        count = count_specific_word(text, search_word)
 
-print(
-    "Number of paragraphs:",
-    count_paragraphs(text)
-)
+        print(f"'{search_word}' appears {count} times.")
+    else:
+        print("You did not enter a word.")
 
-print(
-    "Number of sentences:",
-    count_sentences(text)
-)
+    search_again = input("Would you like to search for another word? (yes/no): ")
+
+
+# Use a for loop to display the analysis results
+results = [
+    ("Most common word", identify_most_common_word(text)),
+    ("Average word length", round(calculate_average_word_length(text), 2)),
+    ("Number of paragraphs", count_paragraphs(text)),
+    ("Number of sentences", count_sentences(text))
+]
+
+print("\nARTICLE ANALYSIS RESULTS")
+print("------------------------")
+
+for result_name, result_value in results:
+    print(f"{result_name}: {result_value}")
