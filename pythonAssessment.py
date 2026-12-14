@@ -2,10 +2,6 @@
 import re
 from collections import Counter
 
-# Read the news article from the text file
-with open("news_article.txt", "r", encoding="utf-8") as file:
-    text = file.read()
-
 
 # 1. Count occurrences of a specific word
 def count_specific_word(text, word):
@@ -33,67 +29,78 @@ def calculate_average_word_length(text):
     if not words:
         return 0
 
-    total_length = sum(len(word) for word in words)
+    total_length = 0
+
+    for word in words:
+        total_length += len(word)
 
     return total_length / len(words)
 
 
-# 4. Count the number of paragraphs
+# 4. Count paragraphs
 def count_paragraphs(text):
-    paragraphs = [
-        paragraph for paragraph in text.split("\n\n")
-        if paragraph.strip()
-    ]
-
-    if not paragraphs:
+    if not text.strip():
         return 1
+
+    paragraphs = re.split(r"\n\s*\n", text.strip())
 
     return len(paragraphs)
 
 
-# 5. Count the number of sentences
+# 5. Count sentences
 def count_sentences(text):
-    sentences = re.findall(r"[^.!?]+[.!?]+", text)
-
     if not text.strip():
         return 1
+
+    sentences = re.findall(r"[^.!?]+[.!?]+", text)
 
     return len(sentences)
 
 
+# Main program
+def main():
 
-# Display the analysis results
-print("NEWS ARTICLE ANALYSIS")
-print("---------------------")
+    # Read the news article
+    with open("news_article.txt", "r", encoding="utf-8") as file:
+        text = file.read()
 
-# Use a while loop to allow multiple word searches
-search_again = "yes"
+    print("NEWS ARTICLE ANALYSIS")
+    print("---------------------")
 
-while search_again.lower() == "yes":
+    # While loop: allow multiple word searches
+    search_again = "yes"
 
-    search_word = input("Enter a word you want to search for: ")
+    while search_again.lower() == "yes":
 
-    # Use if/else to check the user's input
-    if search_word.strip():
-        count = count_specific_word(text, search_word)
+        search_word = input("Enter a word you want to search for: ")
 
-        print(f"'{search_word}' appears {count} times.")
-    else:
-        print("You did not enter a word.")
+        # If/else: check the search word
+        if search_word.strip():
+            count = count_specific_word(text, search_word)
+            print(f"'{search_word}' appears {count} times.")
+        else:
+            print("You did not enter a word.")
 
-    search_again = input("Would you like to search for another word? (yes/no): ")
+        search_again = input(
+            "Would you like to search for another word? (yes/no): "
+        )
+
+    # For loop: display analysis results
+    results = [
+        ("Most common word", identify_most_common_word(text)),
+        ("Average word length", round(calculate_average_word_length(text), 2)),
+        ("Number of paragraphs", count_paragraphs(text)),
+        ("Number of sentences", count_sentences(text))
+    ]
+
+    print("\nARTICLE ANALYSIS RESULTS")
+    print("------------------------")
+
+    for result_name, result_value in results:
+        print(f"{result_name}: {result_value}")
 
 
-# Use a for loop to display the analysis results
-results = [
-    ("Most common word", identify_most_common_word(text)),
-    ("Average word length", round(calculate_average_word_length(text), 2)),
-    ("Number of paragraphs", count_paragraphs(text)),
-    ("Number of sentences", count_sentences(text))
-]
+# Run the main program only when this file is executed directly
+if __name__ == "__main__":
+    main()
 
-print("\nARTICLE ANALYSIS RESULTS")
-print("------------------------")
-
-for result_name, result_value in results:
-    print(f"{result_name}: {result_value}")
